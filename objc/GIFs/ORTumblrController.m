@@ -7,9 +7,8 @@
 //
 
 #import "ORTumblrController.h"
-#import "AFNetworking.h"
 #import "ORAppDelegate.h"
-#import <GIFKit/GIF.h>
+#import "GIF.h"
 
 @interface TumblrGIF : GIF
 @property (copy, nonatomic, readwrite) NSString *representedURL;
@@ -29,17 +28,17 @@
 - (void)setRepresentedURL:(NSString *)representedURL
 {
     self.isTumblr = NO;
-    
+
     for (NSString *size in self.class.suffixes ) {
         NSString *remove = [NSString stringWithFormat:@"_%@.gif", size];
-        
+
         if ([representedURL containsString:remove]) {
             self.suffixIndex = [self.class.suffixes indexOfObject:size];
             self.isTumblr = YES;
         }
         representedURL = [representedURL stringByReplacingOccurrencesOfString:remove withString:@""];
     }
-    
+
     if (self.isTumblr) {
         self.tumblrID = [[representedURL componentsSeparatedByString:@"tumblr.com"] lastObject];
     }
@@ -54,7 +53,7 @@
 - (NSURL *)downloadURL
 {
     if (!self.representedURL) return nil;
-    
+
     if (self.isTumblr) {
         NSString *fullURL = [NSString stringWithFormat:@"%@_%@.gif",self.representedURL, self.class.suffixes[self.suffixIndex]];
         return  [NSURL URLWithString:fullURL];
@@ -110,59 +109,71 @@
     // http://whatshouldwecallme.tumblr.com/api/read/json
 
     NSString *address = [_url stringByAppendingFormat:@"/api/read/json?start=%@", @(_offset)];
-
-    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-    AFHTTPRequestOperation *op = [manager GET:address parameters:nil success:^(AFHTTPRequestOperation *operation, id JSON) {
-
-        [ORAppDelegate setNetworkActivity:NO];
-        _offset += 25;
-
-        NSError *error = nil;
-        NSString *string = [operation.responseString stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"];
-        NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:&error];
-        NSMutableSet *newGIFs = [NSMutableSet set];
-
-        [linkDetector enumerateMatchesInString:string
-                                   options:0
-                                     range:NSMakeRange(0, [string length])
-                                usingBlock:^(NSTextCheckingResult *match, NSMatchingFlags flags, BOOL *stop){
-            if ([match resultType] == NSTextCheckingTypeLink) {
-                NSURL *url = [match URL];
-
-                if ([url.absoluteString rangeOfString:@".gif"].location != NSNotFound) {
-                    NSString *address = [url.absoluteString stringByReplacingOccurrencesOfString:@"%5C" withString:@""];
-                    TumblrGIF *gif = [[TumblrGIF alloc] initWithDownloadURL:address thumbnail:address source:_url sourceTitle:_url ];
-                    gif.representedURL = address;
-                    if (gif) {
-                        if ([newGIFs containsObject:gif]) {
-
-                            // Set the suffix index to be the highest of the two
-                            
-                            for (TumblrGIF *searchGIF in newGIFs) {
-                                if ([searchGIF.representedURL isEqualToString:gif.representedURL]) {
-                                    searchGIF.suffixIndex = MAX(searchGIF.suffixIndex, gif.suffixIndex);
-                                }
-                            }
-                        } else {
-                            [newGIFs addObject:gif];
-                        }
-
-                    }
-                }
-            }
-        }];
-
-        _gifs = [_gifs arrayByAddingObjectsFromArray:newGIFs.allObjects];
-        _downloading = NO;
-        if (completion) completion(newGIFs.allObjects, nil);
-
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (completion) completion(nil, error);
-    }];
-    op.responseSerializer = [[AFHTTPResponseSerializer alloc] init];
+    NSURL *requestURL = address ? [NSURL URLWithString:address] : nil;
+    if (!requestURL) {
+        if (completion) completion(nil, nil);
+        return;
+    }
 
     _downloading = YES;
     [ORAppDelegate setNetworkActivity:YES];
+
+    NSURLSessionDataTask *task =
+    [[NSURLSession sharedSession] dataTaskWithURL:requestURL
+                                completionHandler:^(NSData *data, NSURLResponse *response, NSError *requestError) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [ORAppDelegate setNetworkActivity:NO];
+
+            if (requestError || !data) {
+                _downloading = NO;
+                if (completion) completion(nil, requestError);
+                return;
+            }
+
+            _offset += 25;
+
+            NSError *error = nil;
+            NSString *responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+            NSString *string = [responseString stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"];
+            NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:&error];
+            NSMutableSet *newGIFs = [NSMutableSet set];
+
+            [linkDetector enumerateMatchesInString:string
+                                       options:0
+                                         range:NSMakeRange(0, [string length])
+                                    usingBlock:^(NSTextCheckingResult *match, NSMatchingFlags flags, BOOL *stop){
+                if ([match resultType] == NSTextCheckingTypeLink) {
+                    NSURL *url = [match URL];
+
+                    if ([url.absoluteString rangeOfString:@".gif"].location != NSNotFound) {
+                        NSString *address = [url.absoluteString stringByReplacingOccurrencesOfString:@"%5C" withString:@""];
+                        TumblrGIF *gif = [[TumblrGIF alloc] initWithDownloadURL:address thumbnail:address source:_url sourceTitle:_url ];
+                        gif.representedURL = address;
+                        if (gif) {
+                            if ([newGIFs containsObject:gif]) {
+
+                                // Set the suffix index to be the highest of the two
+
+                                for (TumblrGIF *searchGIF in newGIFs) {
+                                    if ([searchGIF.representedURL isEqualToString:gif.representedURL]) {
+                                        searchGIF.suffixIndex = MAX(searchGIF.suffixIndex, gif.suffixIndex);
+                                    }
+                                }
+                            } else {
+                                [newGIFs addObject:gif];
+                            }
+
+                        }
+                    }
+                }
+            }];
+
+            _gifs = [_gifs arrayByAddingObjectsFromArray:newGIFs.allObjects];
+            _downloading = NO;
+            if (completion) completion(newGIFs.allObjects, nil);
+        });
+    }];
+    [task resume];
 }
 
 - (NSInteger)numberOfGifs {

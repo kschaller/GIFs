@@ -10,7 +10,7 @@
 #import <Quartz/Quartz.h>
 #import "ORSimpleSourceListView.h"
 #import <WebKit/WebKit.h>
-#import <GIFKit/ORGIFSource.h>
+#import "ORGIFSource.h"
 #import "ORImageBrowserView.h"
 
 @class GIF, ORSubredditNetworkModel, ORGiphyNetworkModel, ORTumblrController, ORStarredSourceController, ORMenuController;

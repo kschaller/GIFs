@@ -7,38 +7,9 @@
 //
 
 #import "ORGIFActionsController.h"
-#import <AFNetworking/AFHTTPRequestOperation.h>
-#import <STTwitter/STTwitter.h>
-#import <Keys/GIFsKeys.h>
+#import <Cocoa/Cocoa.h>
 
 @implementation ORGIFActionsController
-
-+ (void)tweetOrtaLinkToURL:(NSURL *)url
-{
-    NSString *tweet = [NSString stringWithFormat:@"@orta - %@", url.absoluteString];
-    [self tweet:tweet];
-}
-
-+ (void)tweetOutLinkToURL:(NSURL *)url
-{
-    NSString *tweet = [NSString stringWithFormat:@"%@", url.absoluteString];
-    [self tweet:tweet];
-}
-
-+ (void)tweet:(NSString *)tweet
-{
-    GifsKeys *keys = [[GifsKeys alloc] init];
-    STTwitterAPI *twitter = [STTwitterAPI twitterAPIWithOAuthConsumerKey: [keys randoTwitterBotConsumerKey]
-                                                          consumerSecret: [keys randoTwitterBotConsumerSecret]
-                                                              oauthToken: [keys randoTwitterBotOAuthToken]
-                                                        oauthTokenSecret: [keys randoTwitterBotOAuthTokenSecret]];
-
-    [twitter postStatusUpdate:tweet inReplyToStatusID:nil latitude:nil longitude:nil placeID:@"GIFS.app" displayCoordinates:nil trimUser:@0 successBlock:^(NSDictionary *status) {
-
-    } errorBlock:^(NSError *error) {
-
-    }];
-}
 
 + (void)copyGIFDownloadURLToClipboard:(NSURL *)downloadURL
 {
@@ -75,51 +46,46 @@
     savePanel.canCreateDirectories = YES;
     savePanel.allowsOtherFileTypes = NO;
     savePanel.canSelectHiddenExtension = YES;
-    
+
     NSString *downloadDirectoryPath = [ NSSearchPathForDirectoriesInDomains(NSDownloadsDirectory, NSUserDomainMask, YES) firstObject];
     NSURL *downloadDirectoryURL = [NSURL fileURLWithPath:downloadDirectoryPath];
     static NSURL * lastUserSelectedDirectoryURL = nil;
     savePanel.directoryURL = lastUserSelectedDirectoryURL ? lastUserSelectedDirectoryURL : downloadDirectoryURL;
     savePanel.nameFieldStringValue = downloadURL.lastPathComponent;
-    
-    NSURLRequest *urlRequest = [[NSURLRequest alloc] initWithURL:downloadURL];
-    AFHTTPRequestOperation *afhttpRequestOperation = [[AFHTTPRequestOperation alloc] initWithRequest:urlRequest];
-    [afhttpRequestOperation
-     setDownloadProgressBlock:^(NSUInteger bytesRead, long long int totalBytesRead, long long int totalBytesExpectedToRead) {
-         
-     }];
-    
-    [savePanel beginWithCompletionHandler:^(NSInteger result) {
-        if (result) {
-            lastUserSelectedDirectoryURL = savePanel.directoryURL;
-            
-            [afhttpRequestOperation setCompletionBlockWithSuccess:^(AFHTTPRequestOperation *operation, NSData *responseObject) {
-                BOOL success = [responseObject writeToURL:savePanel.URL atomically:YES];
 
-                NSError *error;
+    [savePanel beginWithCompletionHandler:^(NSInteger result) {
+        if (result != NSModalResponseOK) return;
+        lastUserSelectedDirectoryURL = savePanel.directoryURL;
+        NSURL *destinationURL = savePanel.URL;
+
+        NSURLSessionDataTask *task =
+        [[NSURLSession sharedSession] dataTaskWithURL:downloadURL
+                                    completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+            BOOL success = NO;
+            NSError *resultError = error;
+
+            if (data && !error) {
+                success = [data writeToURL:destinationURL options:NSDataWritingAtomic error:&resultError];
                 if (!success) {
                     NSString *errorString = NSLocalizedString(@"Failed to save file", @"Failed to save file");
-                    error = [NSError errorWithDomain:NSCocoaErrorDomain
-                                                code:NSFileWriteUnknownError
-                                            userInfo:@{NSLocalizedDescriptionKey: errorString}];
+                    if (!resultError) {
+                        resultError = [NSError errorWithDomain:NSCocoaErrorDomain
+                                                          code:NSFileWriteUnknownError
+                                                      userInfo:@{NSLocalizedDescriptionKey: errorString}];
+                    }
                     NSLog(@"%@", errorString);
                 } else {
                     NSLog(@"Successfully downloaded file.");
                 }
-                
-                if (completion) {
-                    completion(success, error);
-                }
-            } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-                NSLog(@"Fetch failed\n %@ \n %@", operation, error);
-                
-                if (completion) {
-                    completion(NO, error);
-                }
-            }];
+            } else {
+                NSLog(@"Fetch failed: %@", error);
+            }
 
-            [afhttpRequestOperation start];
-        }
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (completion) completion(success, success ? nil : resultError);
+            });
+        }];
+        [task resume];
     }];
 }
 

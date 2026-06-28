@@ -7,24 +7,34 @@
 //
 
 #import "ORSourcesController.h"
-#import <AFNetworking/AFNetworking.h>
 
 @implementation ORSourcesController
 
-- (IBAction)tumblrTextfieldChanged:(NSTextField *)sender {
+// Pings a URL to validate a source, flipping the save button's tick image.
+- (void)validateURLString:(NSString *)path forButton:(NSButton *)button
+{
+    NSURL *url = path ? [NSURL URLWithString:path] : nil;
+    if (!url) {
+        button.image = [NSImage imageNamed:@"tick"];
+        return;
+    }
 
-    NSString *path = [NSString stringWithFormat:@"%@/api/read/json", sender.stringValue];
-    NSURLRequest *request = [[NSURLRequest alloc] initWithURL:[NSURL URLWithString:path]];
-
-    AFHTTPRequestOperation *requestOp = [[AFHTTPRequestOperation alloc] initWithRequest:request];
-    [requestOp setCompletionBlockWithSuccess:^(AFHTTPRequestOperation *operation, id responseObject) {
-        self.tumblrSaveButton.image = [NSImage imageNamed:@"tick_active"];
-
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        self.tumblrSaveButton.image = [NSImage imageNamed:@"tick"];
-
+    NSURLSessionDataTask *task =
+    [[NSURLSession sharedSession] dataTaskWithURL:url
+                                completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        BOOL ok = (error == nil) &&
+            (![response isKindOfClass:[NSHTTPURLResponse class]] ||
+             ((NSHTTPURLResponse *)response).statusCode < 400);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            button.image = [NSImage imageNamed:ok ? @"tick_active" : @"tick"];
+        });
     }];
-    [requestOp start];
+    [task resume];
+}
+
+- (IBAction)tumblrTextfieldChanged:(NSTextField *)sender {
+    NSString *path = [NSString stringWithFormat:@"%@/api/read/json", sender.stringValue];
+    [self validateURLString:path forButton:self.tumblrSaveButton];
 }
 
 - (IBAction)tumblrSavedTapped:(id)sender {
@@ -34,16 +44,8 @@
 
 - (IBAction)redditTextFieldChanged:(NSTextField *)sender
 {
-    NSString *path = [NSString stringWithFormat:@"http://www.reddit.com%@.json", sender.stringValue];
-    NSURLRequest *request = [[NSURLRequest alloc] initWithURL:[NSURL URLWithString:path]];
-    AFHTTPRequestOperation *requestOp = [[AFHTTPRequestOperation alloc] initWithRequest:request];
-    [requestOp setCompletionBlockWithSuccess:^(AFHTTPRequestOperation *operation, id responseObject) {
-        self.redditSaveButton.image = [NSImage imageNamed:@"tick_active"];
-
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        self.redditSaveButton.image = [NSImage imageNamed:@"tick"];
-    }];
-    [requestOp start];
+    NSString *path = [NSString stringWithFormat:@"https://www.reddit.com%@.json", sender.stringValue];
+    [self validateURLString:path forButton:self.redditSaveButton];
 }
 
 - (IBAction)redditSaveTapped:(id)sender

@@ -22,6 +22,13 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		FF000000000000000000B003 /* NSFileManager+ORPaths.m in Sources */ = {isa = PBXBuildFile; fileRef = FF000000000000000000B002 /* NSFileManager+ORPaths.m */; };
+		FF000000000000000000000E /* GIF.m in Sources */ = {isa = PBXBuildFile; fileRef = FF0000000000000000000008 /* GIF.m */; };
+		FF000000000000000000000F /* GIF+RedditDictionary.m in Sources */ = {isa = PBXBuildFile; fileRef = FF0000000000000000000009 /* GIF+RedditDictionary.m */; };
+		FF0000000000000000000010 /* ORGiphyNetworkModel.m in Sources */ = {isa = PBXBuildFile; fileRef = FF000000000000000000000A /* ORGiphyNetworkModel.m */; };
+		FF0000000000000000000011 /* ORRedditSearchNetworkModel.m in Sources */ = {isa = PBXBuildFile; fileRef = FF000000000000000000000B /* ORRedditSearchNetworkModel.m */; };
+		FF0000000000000000000012 /* ORSubredditNetworkModel.m in Sources */ = {isa = PBXBuildFile; fileRef = FF000000000000000000000C /* ORSubredditNetworkModel.m */; };
+		FF0000000000000000000013 /* ORGIFNetworkClient.m in Sources */ = {isa = PBXBuildFile; fileRef = FF000000000000000000000D /* ORGIFNetworkClient.m */; };
 		601465DF19F93F0500607614 /* GIFs-Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 601465DE19F93F0500607614 /* GIFs-Icon.icns */; };
 		6015B461199C653800587A4E /* ORMiddleGreyView.m in Sources */ = {isa = PBXBuildFile; fileRef = 6015B460199C653800587A4E /* ORMiddleGreyView.m */; };
 		60238CBE16ABC7C6002DC7CD /* gif_template.html in Resources */ = {isa = PBXBuildFile; fileRef = 60238CBD16ABC7C6002DC7CD /* gif_template.html */; };
@@ -97,7 +104,6 @@
 		60FB8854183AE74600FC05CB /* close@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 60FB8850183AE74600FC05CB /* close@2x.png */; };
 		60FB8855183AE74600FC05CB /* close.png in Resources */ = {isa = PBXBuildFile; fileRef = 60FB8851183AE74600FC05CB /* close.png */; };
 		905F686A1B139E9100E8E8BF /* ORGIFActionsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 905F68691B139E9100E8E8BF /* ORGIFActionsController.m */; };
-		ADB2DA77D54989C6C0CDC558 /* libPods-GIFs.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D72E32B7454FBF43580F9191 /* libPods-GIFs.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -111,6 +117,21 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		FF000000000000000000B001 /* NSFileManager+ORPaths.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSFileManager+ORPaths.h"; sourceTree = "<group>"; };
+		FF000000000000000000B002 /* NSFileManager+ORPaths.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSFileManager+ORPaths.m"; sourceTree = "<group>"; };
+		FF0000000000000000000001 /* GIF.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "GIF.h"; sourceTree = "<group>"; };
+		FF0000000000000000000002 /* GIF+RedditDictionary.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "GIF+RedditDictionary.h"; sourceTree = "<group>"; };
+		FF0000000000000000000003 /* ORGIFSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ORGIFSource.h"; sourceTree = "<group>"; };
+		FF0000000000000000000004 /* ORGiphyNetworkModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ORGiphyNetworkModel.h"; sourceTree = "<group>"; };
+		FF0000000000000000000005 /* ORRedditSearchNetworkModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ORRedditSearchNetworkModel.h"; sourceTree = "<group>"; };
+		FF0000000000000000000006 /* ORSubredditNetworkModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ORSubredditNetworkModel.h"; sourceTree = "<group>"; };
+		FF0000000000000000000007 /* ORGIFNetworkClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ORGIFNetworkClient.h"; sourceTree = "<group>"; };
+		FF0000000000000000000008 /* GIF.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "GIF.m"; sourceTree = "<group>"; };
+		FF0000000000000000000009 /* GIF+RedditDictionary.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "GIF+RedditDictionary.m"; sourceTree = "<group>"; };
+		FF000000000000000000000A /* ORGiphyNetworkModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ORGiphyNetworkModel.m"; sourceTree = "<group>"; };
+		FF000000000000000000000B /* ORRedditSearchNetworkModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ORRedditSearchNetworkModel.m"; sourceTree = "<group>"; };
+		FF000000000000000000000C /* ORSubredditNetworkModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ORSubredditNetworkModel.m"; sourceTree = "<group>"; };
+		FF000000000000000000000D /* ORGIFNetworkClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ORGIFNetworkClient.m"; sourceTree = "<group>"; };
 		601465DE19F93F0500607614 /* GIFs-Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "GIFs-Icon.icns"; sourceTree = "<group>"; };
 		6015B45F199C653800587A4E /* ORMiddleGreyView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ORMiddleGreyView.h; sourceTree = "<group>"; };
 		6015B460199C653800587A4E /* ORMiddleGreyView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ORMiddleGreyView.m; sourceTree = "<group>"; };
@@ -211,9 +232,6 @@
 		60FB8851183AE74600FC05CB /* close.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = close.png; sourceTree = "<group>"; };
 		905F68681B139E9100E8E8BF /* ORGIFActionsController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ORGIFActionsController.h; sourceTree = "<group>"; };
 		905F68691B139E9100E8E8BF /* ORGIFActionsController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ORGIFActionsController.m; sourceTree = "<group>"; };
-		CB9954FA3AD9880CEEC2091E /* Pods-GIFs.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GIFs.release.xcconfig"; path = "Pods/Target Support Files/Pods-GIFs/Pods-GIFs.release.xcconfig"; sourceTree = "<group>"; };
-		D72E32B7454FBF43580F9191 /* libPods-GIFs.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GIFs.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		E638FB1A41FF1691A2E3CE65 /* Pods-GIFs.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GIFs.debug.xcconfig"; path = "Pods/Target Support Files/Pods-GIFs/Pods-GIFs.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -226,13 +244,32 @@
 				60EC305A16A1FB7A00E9BE93 /* Quartz.framework in Frameworks */,
 				60EC305B16A1FB7A00E9BE93 /* QuartzCore.framework in Frameworks */,
 				60ECD1B416A1FA6400A0FB7A /* Cocoa.framework in Frameworks */,
-				ADB2DA77D54989C6C0CDC558 /* libPods-GIFs.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		FF00000000000000000000A0 /* GIFKit */ = {
+			isa = PBXGroup;
+			children = (
+				FF0000000000000000000001 /* GIF.h */,
+				FF0000000000000000000008 /* GIF.m */,
+				FF0000000000000000000002 /* GIF+RedditDictionary.h */,
+				FF0000000000000000000009 /* GIF+RedditDictionary.m */,
+				FF0000000000000000000003 /* ORGIFSource.h */,
+				FF0000000000000000000004 /* ORGiphyNetworkModel.h */,
+				FF000000000000000000000A /* ORGiphyNetworkModel.m */,
+				FF0000000000000000000005 /* ORRedditSearchNetworkModel.h */,
+				FF000000000000000000000B /* ORRedditSearchNetworkModel.m */,
+				FF0000000000000000000006 /* ORSubredditNetworkModel.h */,
+				FF000000000000000000000C /* ORSubredditNetworkModel.m */,
+				FF0000000000000000000007 /* ORGIFNetworkClient.h */,
+				FF000000000000000000000D /* ORGIFNetworkClient.m */,
+			);
+			path = GIFKit;
+			sourceTree = "<group>";
+		};
 		606F435519B3A05100FC5406 /* about-backgrounds */ = {
 			isa = PBXGroup;
 			children = (
@@ -261,7 +298,6 @@
 				60ECD1B916A1FA6400A0FB7A /* GIFs */,
 				60ECD1B216A1FA6400A0FB7A /* Frameworks */,
 				60ECD1B016A1FA6400A0FB7A /* Products */,
-				71BBA3B12A6D4156404F3A42 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -282,7 +318,6 @@
 				60EC305916A1FB7A00E9BE93 /* QuartzCore.framework */,
 				60ECD1B316A1FA6400A0FB7A /* Cocoa.framework */,
 				60ECD1B516A1FA6400A0FB7A /* Other Frameworks */,
-				D72E32B7454FBF43580F9191 /* libPods-GIFs.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -300,6 +335,7 @@
 		60ECD1B916A1FA6400A0FB7A /* GIFs */ = {
 			isa = PBXGroup;
 			children = (
+				FF00000000000000000000A0 /* GIFKit */,
 				6051073F1A772E1700E94DB6 /* GIFs.entitlements */,
 				601465DE19F93F0500607614 /* GIFs-Icon.icns */,
 				60FB8859183AED9100FC05CB /* Misc */,
@@ -427,6 +463,8 @@
 		60FB8859183AED9100FC05CB /* Misc */ = {
 			isa = PBXGroup;
 			children = (
+				FF000000000000000000B001 /* NSFileManager+ORPaths.h */,
+				FF000000000000000000B002 /* NSFileManager+ORPaths.m */,
 				60EC306A16A22CA300E9BE93 /* ORWebViewDelegateStuff.h */,
 				60CBFBDD183F17BE0067F321 /* NSString+StringBetweenStrings.h */,
 				60CBFBDE183F17BE0067F321 /* NSString+StringBetweenStrings.m */,
@@ -437,15 +475,6 @@
 			name = Misc;
 			sourceTree = "<group>";
 		};
-		71BBA3B12A6D4156404F3A42 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				E638FB1A41FF1691A2E3CE65 /* Pods-GIFs.debug.xcconfig */,
-				CB9954FA3AD9880CEEC2091E /* Pods-GIFs.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -453,12 +482,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 60ECD1CD16A1FA6400A0FB7A /* Build configuration list for PBXNativeTarget "GIFs" */;
 			buildPhases = (
-				E0BAAE550B59660B988665C8 /* [CP] Check Pods Manifest.lock */,
 				60ECD1AB16A1FA6400A0FB7A /* Sources */,
 				60ECD1AC16A1FA6400A0FB7A /* Frameworks */,
 				60ECD1AD16A1FA6400A0FB7A /* Resources */,
-				BBA92901044785550F1AA517 /* [CP] Embed Pods Frameworks */,
-				AF3069D564FC22B97162BC37 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -567,51 +593,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		AF3069D564FC22B97162BC37 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-GIFs/Pods-GIFs-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		BBA92901044785550F1AA517 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-GIFs/Pods-GIFs-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E0BAAE550B59660B988665C8 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n";
-			showEnvVarsInLog = 0;
-		};
 		E59DFC3F18EB20D20014EDA0 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -632,6 +613,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FF000000000000000000B003 /* NSFileManager+ORPaths.m in Sources */,
+				FF000000000000000000000E /* GIF.m in Sources */,
+				FF000000000000000000000F /* GIF+RedditDictionary.m in Sources */,
+				FF0000000000000000000010 /* ORGiphyNetworkModel.m in Sources */,
+				FF0000000000000000000011 /* ORRedditSearchNetworkModel.m in Sources */,
+				FF0000000000000000000012 /* ORSubredditNetworkModel.m in Sources */,
+				FF0000000000000000000013 /* ORGIFNetworkClient.m in Sources */,
 				60C3CE3919A595D200E7B88F /* ORWindowDraggableVisualEffectsView.m in Sources */,
 				60FA43C719945AC9002CA538 /* ShadowView.swift in Sources */,
 				60F0496E19B3C2EF007D3EBE /* ORTintedVisualEffectView.swift in Sources */,
@@ -721,7 +709,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 			};
@@ -746,16 +734,15 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				SDKROOT = macosx;
 			};
 			name = Release;
 		};
 		60ECD1CE16A1FA6400A0FB7A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E638FB1A41FF1691A2E3CE65 /* Pods-GIFs.debug.xcconfig */;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -765,11 +752,13 @@
 				GCC_PREFIX_HEADER = "GIFs/GIFs-Prefix.pch";
 				INFOPLIST_FILE = "GIFs/GIFs-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.orta.gifs;
 				PRODUCT_NAME = GIFs;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "GIFs/GIFs-Bridging-Header.h";
+				GIPHY_API_KEY = "";
+				SWIFT_VERSION = 5.0;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				WRAPPER_EXTENSION = app;
 			};
@@ -777,9 +766,8 @@
 		};
 		60ECD1CF16A1FA6400A0FB7A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CB9954FA3AD9880CEEC2091E /* Pods-GIFs.release.xcconfig */;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "3rd Party Mac Developer Application";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -789,11 +777,13 @@
 				GCC_PREFIX_HEADER = "GIFs/GIFs-Prefix.pch";
 				INFOPLIST_FILE = "GIFs/GIFs-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.orta.gifs;
 				PRODUCT_NAME = GIFs;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "GIFs/GIFs-Bridging-Header.h";
+				GIPHY_API_KEY = "";
+				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

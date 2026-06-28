@@ -1,2 +1,6 @@
 objc/pods
+objc/Pods
 xcuserdata
+build/
+DerivedData/
+.DS_Store

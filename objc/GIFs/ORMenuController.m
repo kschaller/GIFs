@@ -7,7 +7,7 @@
 //
 
 #import "ORMenuController.h"
-#import <StandardPaths/StandardPaths.h>
+#import "NSFileManager+ORPaths.h"
 #import "ORStarredSourceController.h"
 
 NS_ENUM(NSUInteger, ORMenuTitle){

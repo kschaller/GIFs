@@ -7,7 +7,7 @@
 //
 
 #import "ORStarredSourceController.h"
-#import <StandardPaths/StandardPaths.h>
+#import "NSFileManager+ORPaths.h"
 
 
 @implementation ORStarredSourceController {

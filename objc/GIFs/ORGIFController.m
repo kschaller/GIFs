@@ -7,17 +7,16 @@
 //
 
 #import "ORGIFController.h"
-#import <GIFKit/ORRedditSearchNetworkModel.h>
-#import <GIFKit/ORGiphyNetworkModel.h>
-#import <GIFKit/ORSubredditNetworkModel.h>
+#import "ORRedditSearchNetworkModel.h"
+#import "ORGiphyNetworkModel.h"
+#import "ORSubredditNetworkModel.h"
 #import "ORTumblrController.h"
 #import "ORStarredSourceController.h"
-#import <StandardPaths/StandardPaths.h>
+#import "NSFileManager+ORPaths.h"
 #import "NSString+StringBetweenStrings.h"
 #import "ORMenuController.h"
 #import "GIFs-Swift.h"
 #import "ORGIFRightClickMenuMaker.h"
-#import <Keys/GIFsKeys.h>
 
 @interface GIF()
 @property (nonatomic, strong, readwrite) NSDate *dateAdded;
@@ -58,7 +57,7 @@
     } else {
         _currentSource = _searchController;
         [_searchController setQuery:string];
-        [_searchController setAPIKey:[GifsKeys new].giphyAPIKey];
+        [_searchController setAPIKey:[[NSBundle mainBundle] objectForInfoDictionaryKey:@"GiphyAPIKey"]];
         showGiphyLogo = YES;
     }
     

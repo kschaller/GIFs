@@ -34,8 +34,6 @@ static CGFloat const ORImageBrowserMargin = 3;
             [ORGIFActionsController openGIFContextURLInBrowser:gif];
         } else if ([theEvent.characters isEqualToString:@"s"]) { // Command+s - Save GIF to disk
             [ORGIFActionsController downloadGIFWithURL:gif completion:nil];
-        } else if ([theEvent.characters isEqualToString:@"r"]) { // Command+r - Send Rando GIF
-            [ORGIFActionsController tweetOutLinkToURL:gif];
         }
 
     }
@@ -44,9 +42,6 @@ static CGFloat const ORImageBrowserMargin = 3;
         if ([theEvent.characters isEqualToString:@"c"]) { // Command+Shift+c - Copy GIF markdown to clipboard
             [ORGIFActionsController copyGIFMarkdownToClipboardWithSourceTitle:[self.gifDelegate sourceTitleForCurrentGIF]
                                                                   downloadURL:[self.gifDelegate URLForCurrentGIF]];
-
-        } else if ([theEvent.characters isEqualToString:@"o"]) { // Command+r - Send Rando GIF
-            [ORGIFActionsController tweetOrtaLinkToURL:gif];
         }
     }
 
